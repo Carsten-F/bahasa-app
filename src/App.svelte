@@ -1,89 +1,54 @@
-<script>
-  import svelteLogo from './assets/svelte.svg'
-  import viteLogo from './assets/vite.svg'
-  import heroImg from './assets/hero.png'
-  import Counter from './lib/Counter.svelte'
+<script lang="ts">
+  import type { Session } from '@supabase/supabase-js'
+  import { configured, supabase } from './lib/supabase'
+  import { app, loadAll } from './lib/state.svelte'
+  import { unlockSpeech } from './lib/voice'
+  import TabBar, { type Tab } from './lib/ui/TabBar.svelte'
+  import Login from './routes/Login.svelte'
+  import Today from './routes/Today.svelte'
+  import Words from './routes/Words.svelte'
+  import Profile from './routes/Profile.svelte'
+  import Lesson from './routes/Lesson.svelte'
+
+  let session = $state<Session | null | undefined>(undefined)
+  let tab = $state<Tab>('today')
+  let lesson = $state(false)
+
+  supabase.auth.getSession().then(({ data }) => (session = data.session))
+  supabase.auth.onAuthStateChange((_e, s) => {
+    const changedUser = s?.user.id !== session?.user.id
+    session = s
+    if (s && changedUser) loadAll()
+  })
+  $effect(() => { if (session) loadAll() })
+
+  function start() {
+    unlockSpeech()
+    lesson = true
+  }
 </script>
 
-<section id="center">
-  <div class="hero">
-    <img src={heroImg} class="base" width="170" height="179" alt="" />
-    <img src={svelteLogo} class="framework" alt="Svelte logo" />
-    <img src={viteLogo} class="vite" alt="Vite logo" />
-  </div>
-  <div>
-    <h1>Get started</h1>
-    <p>Edit <code>src/App.svelte</code> and save to test <code>HMR</code></p>
-  </div>
-  <Counter />
-</section>
+{#if !configured}
+  <main class="page"><h1 class="title">Supabase ist nicht eingerichtet</h1>
+    <p class="footnote">VITE_SUPABASE_URL und VITE_SUPABASE_ANON_KEY fehlen.</p></main>
+{:else if session === undefined}
+  <div class="splash" aria-hidden="true"></div>
+{:else if !session}
+  <Login />
+{:else}
+  {#if app.loading && !Object.keys(app.progress).length}
+    <div class="splash" aria-busy="true"></div>
+  {:else if tab === 'today'}
+    <Today onStart={start} />
+  {:else if tab === 'words'}
+    <Words />
+  {:else}
+    <Profile />
+  {/if}
+  <TabBar bind:tab />
+  {#if lesson}<Lesson onClose={() => (lesson = false)} />{/if}
+{/if}
 
-<div class="ticks"></div>
-
-<section id="next-steps">
-  <div id="docs">
-    <svg class="icon" role="presentation" aria-hidden="true">
-      <use href="/icons.svg#documentation-icon"></use>
-    </svg>
-    <h2>Documentation</h2>
-    <p>Your questions, answered</p>
-    <ul>
-      <li>
-        <a href="https://vite.dev/" target="_blank" rel="noreferrer">
-          <img class="logo" src={viteLogo} alt="" />
-          Explore Vite
-        </a>
-      </li>
-      <li>
-        <a href="https://svelte.dev/" target="_blank" rel="noreferrer">
-          <img class="button-icon" src={svelteLogo} alt="" />
-          Learn more
-        </a>
-      </li>
-    </ul>
-  </div>
-  <div id="social">
-    <svg class="icon" role="presentation" aria-hidden="true">
-      <use href="/icons.svg#social-icon"></use>
-    </svg>
-    <h2>Connect with us</h2>
-    <p>Join the Vite community</p>
-    <ul>
-      <li>
-        <a href="https://github.com/vitejs/vite" target="_blank" rel="noreferrer">
-          <svg class="button-icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#github-icon"></use>
-          </svg>
-          GitHub
-        </a>
-      </li>
-      <li>
-        <a href="https://chat.vite.dev/" target="_blank" rel="noreferrer">
-          <svg class="button-icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#discord-icon"></use>
-          </svg>
-          Discord
-        </a>
-      </li>
-      <li>
-        <a href="https://x.com/vite_js" target="_blank" rel="noreferrer">
-          <svg class="button-icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#x-icon"></use>
-          </svg>
-          X.com
-        </a>
-      </li>
-      <li>
-        <a href="https://bsky.app/profile/vite.dev" target="_blank" rel="noreferrer">
-          <svg class="button-icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#bluesky-icon"></use>
-          </svg>
-          Bluesky
-        </a>
-      </li>
-    </ul>
-  </div>
-</section>
-
-<div class="ticks"></div>
-<section id="spacer"></section>
+<style>
+  .splash { min-height: 100dvh; }
+</style>

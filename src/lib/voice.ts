@@ -58,3 +58,11 @@ export async function speak(text: string, opts: { slow?: boolean } = {}): Promis
     speechSynthesis.speak(u)
   })
 }
+
+/** iOS only lets speech start from a user gesture; call this synchronously inside a tap handler. */
+export function unlockSpeech(): void {
+  if (typeof speechSynthesis === 'undefined') return
+  const u = new SpeechSynthesisUtterance(' ')
+  u.volume = 0
+  speechSynthesis.speak(u)
+}
