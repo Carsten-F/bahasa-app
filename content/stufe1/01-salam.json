@@ -1,0 +1,29 @@
+{
+  "id": "salam",
+  "stufe": 1,
+  "order": 1,
+  "title": "Grüßen & Höflichkeit",
+  "cards": [
+    { "id": "selamat-pagi", "ms": "Selamat pagi", "de": "Guten Morgen", "emoji": "🌅",
+      "beispiel_ms": "Selamat pagi, encik.", "beispiel_de": "Guten Morgen, mein Herr." },
+    { "id": "terima-kasih", "ms": "Terima kasih", "de": "Danke", "emoji": "🙏",
+      "beispiel_ms": "Terima kasih banyak!", "beispiel_de": "Vielen Dank!" },
+    { "id": "sama-sama", "ms": "Sama-sama", "de": "Gern geschehen", "emoji": "🤝",
+      "beispiel_ms": "Terima kasih. – Sama-sama.", "beispiel_de": "Danke. – Gern geschehen." },
+    { "id": "apa-khabar", "ms": "Apa khabar?", "de": "Wie geht es dir/Ihnen?", "emoji": "👋",
+      "beispiel_ms": "Apa khabar, puan?", "beispiel_de": "Wie geht es Ihnen, meine Dame?" },
+    { "id": "khabar-baik", "ms": "Khabar baik", "de": "Mir geht es gut", "emoji": "😊", "alt": ["Baik"],
+      "beispiel_ms": "Khabar baik, terima kasih.", "beispiel_de": "Mir geht es gut, danke." }
+  ],
+  "roleplay": {
+    "title": "Morgens im Büro",
+    "lines": [
+      { "speaker": "app", "ms": "Selamat pagi! Apa khabar?", "de": "Guten Morgen! Wie geht's?" },
+      { "speaker": "user", "ms": "Khabar baik, terima kasih.", "de": "Gut, danke.", "choices": [
+        { "ms": "Khabar baik, terima kasih.", "de": "Gut, danke.", "correct": true },
+        { "ms": "Sama-sama.", "de": "Gern geschehen.", "correct": false }
+      ] },
+      { "speaker": "app", "ms": "Sama-sama!", "de": "Gern geschehen!" }
+    ]
+  }
+}
