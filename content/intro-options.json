@@ -1,0 +1,22 @@
+{
+  "country": [
+    { "id": "de", "de": "Deutschland", "ms": "Jerman" },
+    { "id": "at", "de": "Österreich", "ms": "Austria" },
+    { "id": "ch", "de": "Schweiz", "ms": "Switzerland" },
+    { "id": "nl", "de": "Niederlande", "ms": "Belanda" }
+  ],
+  "job": [
+    { "id": "entrepreneur", "de": "Ich bin Unternehmer.", "ms": "Saya seorang usahawan." },
+    { "id": "owner", "de": "Ich bin Firmeninhaber.", "ms": "Saya pemilik syarikat." },
+    { "id": "manager", "de": "Ich bin Manager.", "ms": "Saya seorang pengurus." },
+    { "id": "farm", "de": "Ich arbeite auf einer Farm/Plantage.", "ms": "Saya bekerja di ladang." },
+    { "id": "farmer", "de": "Ich bin Landwirt.", "ms": "Saya seorang petani." },
+    { "id": "agri", "de": "Ich arbeite in der Landwirtschaft.", "ms": "Saya bekerja dalam bidang pertanian." },
+    { "id": "investor", "de": "Ich bin Investor.", "ms": "Saya seorang pelabur." },
+    { "id": "engineer", "de": "Ich bin Ingenieur.", "ms": "Saya seorang jurutera." }
+  ],
+  "family": [
+    { "id": "married", "de": "Ich bin verheiratet.", "ms": "Saya sudah berkahwin." },
+    { "id": "single", "de": "Ich bin nicht verheiratet.", "ms": "Saya belum berkahwin." }
+  ]
+}
