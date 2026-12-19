@@ -4,7 +4,7 @@
   import { buildSession, requeue, type Step } from '../lib/session'
   import type { Grade } from '../lib/srs'
   import { addTodayLog, app, distractorPool, extraCards, findCard, today, todayLog } from '../lib/state.svelte'
-  import { logDay, progressQueue } from '../lib/store'
+  import { flushAll, logQueue, progressQueue } from '../lib/store'
   import Icon from '../lib/ui/Icon.svelte'
   import Intro from '../lib/exercises/Intro.svelte'
   import ListenPick from '../lib/exercises/ListenPick.svelte'
@@ -24,6 +24,7 @@
   let answer = $state<{ g: Grade | null } | null>(null)
   let finished = $state(false)
   let saveFailed = $state(false)
+  let saving = $state(false)
   let summary = $state({ newCount: 0, reviewCount: 0, correct: 0, total: 0 })
   const results = createResults()
   const counts = new Map<string, number>()
@@ -58,23 +59,23 @@
     summary.reviewCount = r.reviewCount
     const delta = { new: r.newCount, reviews: r.reviewCount, seconds: Math.round((Date.now() - started) / 1000) }
     addTodayLog(delta)
-    await save(delta)
+    logQueue.push(day, delta)
+    await save()
   }
 
-  let pendingLog: { new: number; reviews: number; seconds: number } | null = null
-  async function save(delta = pendingLog) {
-    saveFailed = false
-    const ok = await progressQueue.flush()
-    let logged = true
-    if (delta) {
-      try { await logDay(day, delta); pendingLog = null } catch { pendingLog = delta; logged = false }
+  async function save() {
+    saving = true
+    saveFailed = !(await flushAll())
+    saving = false
+  }
+
+  async function close() {
+    if (saving) return
+    if (!finished && results.finalize(app.progress, day).updates.length) {
+      await finish()
+      if (saveFailed) return // stay on the summary so the notice is seen
     }
-    saveFailed = !ok || !logged
-  }
-
-  function close() {
-    if (!finished && results.finalize(app.progress, day).updates.length) finish().then(onClose)
-    else onClose()
+    onClose()
   }
 
   function onkey(e: KeyboardEvent) {
@@ -111,11 +112,11 @@
         </div>
         {#if saveFailed}
           <div class="save-error" role="alert">
-            <span>Nicht gespeichert – keine Verbindung?</span>
-            <button class="btn btn-secondary" onclick={() => save()}>Erneut versuchen</button>
+            <span>Nicht gespeichert – keine Verbindung? Deine Ergebnisse bleiben auf diesem Gerät und werden automatisch nachgeholt.</span>
+            <button class="btn btn-secondary" onclick={save} disabled={saving}>Erneut versuchen</button>
           </div>
         {/if}
-        <button class="btn btn-primary btn-block" onclick={onClose} disabled={saveFailed}>Fertig</button>
+        <button class="btn btn-primary btn-block" onclick={onClose} disabled={saving}>{saving ? 'Speichere …' : 'Fertig'}</button>
       </div>
     {:else if steps.length === 0}
       <p class="footnote">Für heute ist nichts mehr offen.</p>

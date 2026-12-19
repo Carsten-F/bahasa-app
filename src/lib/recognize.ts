@@ -1,8 +1,8 @@
 export type SpeakMode = 'recognize' | 'record-only' | 'skip'
 
-export function speakMode(env: { hasRecognition: boolean; hasMediaRecorder: boolean; micDenied: boolean }): SpeakMode {
+export function speakMode(env: { hasRecognition: boolean; hasMediaRecorder: boolean; micDenied: boolean; recognitionBroken: boolean }): SpeakMode {
   if (env.micDenied) return 'skip'
-  if (env.hasRecognition) return 'recognize'
+  if (env.hasRecognition && !env.recognitionBroken) return 'recognize'
   return env.hasMediaRecorder ? 'record-only' : 'skip'
 }
 
@@ -21,20 +21,22 @@ const RecognitionImpl = (): RecognitionCtor | undefined =>
       ?? (window as unknown as { webkitSpeechRecognition?: RecognitionCtor }).webkitSpeechRecognition
 
 let micDenied = false
+// Recognition exists but cannot run here (Safari homescreen, Android mic busy, offline): record instead.
+let recognitionBroken = false
 
 export function currentSpeakMode(): SpeakMode {
   return speakMode({
     hasRecognition: Boolean(RecognitionImpl()),
     hasMediaRecorder: typeof MediaRecorder !== 'undefined' && Boolean(navigator.mediaDevices?.getUserMedia),
     micDenied,
+    recognitionBroken,
   })
 }
 
 export type Listening = { stop(): void; result: Promise<string[]> }
 
 /** Listen once; resolves with the recognised alternatives (empty when nothing was understood). */
-export function listen(lang = 'ms-MY', timeoutMs = 6000): Listening {
-  const Ctor = RecognitionImpl()
+export function listen(lang = 'ms-MY', timeoutMs = 6000, Ctor = RecognitionImpl()): Listening {
   if (!Ctor) return { stop() {}, result: Promise.resolve([]) }
   const rec = new Ctor()
   rec.lang = lang
@@ -44,12 +46,25 @@ export function listen(lang = 'ms-MY', timeoutMs = 6000): Listening {
   const result = new Promise<string[]>(resolve => {
     let alts: string[] = []
     rec.onresult = e => { alts = Array.from(e.results[0] ?? [], a => a.transcript) }
-    rec.onerror = e => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') micDenied = true }
-    rec.onend = () => { clearTimeout(timer); resolve(alts) }
+    const finish = () => { clearTimeout(timer); clearTimeout(hard); resolve(alts) }
+    rec.onerror = e => {
+      if (e.error === 'not-allowed') micDenied = true
+      if (['service-not-allowed', 'audio-capture', 'network', 'language-not-supported'].includes(e.error)) recognitionBroken = true
+      finish()
+    }
+    rec.onend = finish
     const timer = setTimeout(() => rec.stop(), timeoutMs)
-    try { rec.start() } catch { resolve([]) }
+    // Some browsers never fire onend after stop(); never let the lesson hang on that.
+    const hard = setTimeout(finish, timeoutMs + 1500)
+    try { rec.start() } catch { finish() }
   })
-  return { stop: () => rec.stop(), result }
+  return {
+    stop: () => {
+      try { rec.stop() } catch { /* already stopped */ }
+      setTimeout(() => rec.onend?.(), 1500)
+    },
+    result,
+  }
 }
 
 export type Recording = { stop(): Promise<Blob | null> }
@@ -64,7 +79,13 @@ export async function startRecording(maxMs = 6000): Promise<Recording | null> {
     if (e instanceof DOMException && (e.name === 'NotAllowedError' || e.name === 'SecurityError')) micDenied = true
     return null
   }
-  const rec = new MediaRecorder(stream)
+  let rec: MediaRecorder
+  try {
+    rec = new MediaRecorder(stream)
+  } catch {
+    stream.getTracks().forEach(t => t.stop())
+    return null
+  }
   const chunks: Blob[] = []
   rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data) }
   const done = new Promise<Blob | null>(resolve => {
@@ -73,7 +94,12 @@ export async function startRecording(maxMs = 6000): Promise<Recording | null> {
       resolve(chunks.length ? new Blob(chunks, { type: rec.mimeType }) : null)
     }
   })
-  rec.start()
+  try {
+    rec.start()
+  } catch {
+    stream.getTracks().forEach(t => t.stop())
+    return null
+  }
   const timer = setTimeout(() => rec.state !== 'inactive' && rec.stop(), maxMs)
   return {
     stop() {

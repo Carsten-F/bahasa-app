@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { onDestroy } from 'svelte'
   import type { Card } from '../content/types'
   import { grade } from '../match'
   import { currentSpeakMode, listen, startRecording, type Listening, type Recording } from '../recognize'
@@ -8,7 +9,11 @@
 
   let { card, slow, onAnswer: report }: { card: Card; slow: boolean; onAnswer: (g: Grade | null) => void } = $props()
   let answered = $state(false)
-  const onAnswer = (g: Grade | null) => { if (!answered) { answered = true; report(g) } }
+  let gone = false
+  const onAnswer = (g: Grade | null) => { if (!answered && !gone) { answered = true; report(g) } }
+  // Android Chrome cannot give the mic to recording and recognition at once.
+  const android = typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent)
+  let starting = false
 
   let mode = $state(currentSpeakMode())
   let phase = $state<'idle' | 'recording' | 'done'>('idle')
@@ -19,10 +24,14 @@
   let lis: Listening | null = null
 
   async function start() {
+    if (starting) return
     if (phase === 'recording') return stop()
+    starting = true
     phase = 'recording'
-    rec = await startRecording(7000)
-    if (mode === 'recognize') lis = listen('ms-MY', 7000)
+    rec = mode === 'recognize' && android ? null : await startRecording(7000)
+    if (mode === 'recognize' && !gone) lis = listen('ms-MY', 7000)
+    starting = false
+    if (gone) { rec?.stop(); lis?.stop(); return }
     if (!rec && !lis) { mode = currentSpeakMode(); phase = 'idle'; return }
     lis?.result.then(() => { if (phase === 'recording') stop() })
   }
@@ -34,6 +43,15 @@
     clipUrl = blob ? URL.createObjectURL(blob) : null
     heard = alts
     phase = 'done'
+    rec = null
+    lis = null
+    if (gone) return
+    // Recognition turned out unusable here: switch to recording only and let the user try again.
+    if (mode === 'recognize' && !alts.length && currentSpeakMode() !== 'recognize') {
+      mode = currentSpeakMode()
+      phase = 'idle'
+      return
+    }
     mode = currentSpeakMode() === 'skip' && !blob ? 'skip' : mode
     if (mode === 'recognize') {
       const grades = alts.map(a => grade(a, [card.ms, ...(card.alt ?? [])]))
@@ -46,7 +64,12 @@
     }
   }
 
-  $effect(() => () => { if (clipUrl) URL.revokeObjectURL(clipUrl) })
+  onDestroy(() => {
+    gone = true
+    lis?.stop()
+    rec?.stop()
+    if (clipUrl) URL.revokeObjectURL(clipUrl)
+  })
 </script>
 
 <div class="ex">

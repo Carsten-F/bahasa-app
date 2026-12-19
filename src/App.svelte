@@ -2,6 +2,7 @@
   import type { Session } from '@supabase/supabase-js'
   import { configured, supabase } from './lib/supabase'
   import { app, loadAll } from './lib/state.svelte'
+  import { flushAll } from './lib/store'
   import { unlockSpeech } from './lib/voice'
   import TabBar, { type Tab } from './lib/ui/TabBar.svelte'
   import Login from './routes/Login.svelte'
@@ -14,19 +15,21 @@
   let tab = $state<Tab>('today')
   let lesson = $state(false)
 
-  supabase.auth.getSession().then(({ data }) => (session = data.session))
+  let loadedFor: string | undefined
+  // Fires INITIAL_SESSION on start; token refreshes keep the same user and must not reload over local results.
   supabase.auth.onAuthStateChange((_e, s) => {
-    const changedUser = s?.user.id !== session?.user.id
     session = s
-    if (s && changedUser) loadAll()
+    if (s && s.user.id !== loadedFor) { loadedFor = s.user.id; loadAll() }
+    if (!s) loadedFor = undefined
   })
-  $effect(() => { if (session) loadAll() })
 
   function start() {
     unlockSpeech()
     lesson = true
   }
 </script>
+
+<svelte:window ononline={() => { if (session) flushAll() }} />
 
 {#if !configured}
   <main class="page"><h1 class="title">Supabase ist nicht eingerichtet</h1>

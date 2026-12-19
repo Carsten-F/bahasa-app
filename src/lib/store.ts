@@ -1,9 +1,9 @@
 import { supabase } from './supabase'
-import { createSaveQueue, type ProgressRow } from './queue'
+import { createLogQueue, createSaveQueue, type DayDelta, type KV, type ProgressRow } from './queue'
 import type { IntroFacts } from './intro'
 import type { Progress } from './session'
 
-export { createSaveQueue, streak, type ProgressRow } from './queue'
+export { createLogQueue, createSaveQueue, streak, type ProgressRow } from './queue'
 
 export type Settings = { newPerDay: 3 | 5 | 8; slowSpeech: boolean }
 export type Profile = { display_name: string; intro: IntroFacts | null; settings: Settings }
@@ -37,10 +37,24 @@ export async function writeProgress(rows: ProgressRow[]): Promise<void> {
   check(await supabase.from('card_progress').upsert(rows.map(r => ({ ...r, updated_at: now }))))
 }
 
-export const progressQueue = createSaveQueue(writeProgress)
+// shortcut: one device-wide queue, not per account; fine for a single learner, key it by user id if accounts are shared.
+const kv = (key: string): KV => ({
+  get: () => (typeof localStorage === 'undefined' ? null : localStorage.getItem(key)),
+  set: v => { try { localStorage.setItem(key, v) } catch { /* storage full or blocked: memory queue still works */ } },
+})
 
-export async function logDay(day: string, delta: { new: number; reviews: number; seconds: number }): Promise<void> {
+export async function logDay(day: string, delta: DayDelta): Promise<void> {
   check(await supabase.rpc('log_day', { p_day: day, p_new: delta.new, p_reviews: delta.reviews, p_seconds: delta.seconds }))
+}
+
+export const progressQueue = createSaveQueue(writeProgress, kv('belajar:pending-progress'))
+export const logQueue = createLogQueue(logDay, kv('belajar:pending-log'))
+
+/** Writes everything still queued; false if anything is left. */
+export async function flushAll(): Promise<boolean> {
+  const a = await progressQueue.flush()
+  const b = await logQueue.flush()
+  return a && b
 }
 
 export async function loadDays(): Promise<DayLog[]> {

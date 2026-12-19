@@ -3,7 +3,7 @@ import type { Card } from './content/types'
 import { localDay } from './date'
 import { introCards } from './intro'
 import type { Progress } from './session'
-import { DEFAULT_SETTINGS, loadDays, loadProfile, loadProgress, saveProfile, type DayLog, type Profile } from './store'
+import { DEFAULT_SETTINGS, flushAll, loadDays, loadProfile, loadProgress, logQueue, progressQueue, saveProfile, type DayLog, type Profile } from './store'
 
 export const app = $state({
   loading: true,
@@ -19,7 +19,15 @@ export async function loadAll(): Promise<void> {
   app.loading = true
   app.error = ''
   try {
+    await flushAll()
     const [progress, profile, days] = await Promise.all([loadProgress(), loadProfile(), loadDays()])
+    // Results not yet on the server win over the server copy.
+    for (const [id, s] of progressQueue.entries()) progress[id] = s
+    for (const [day, d] of logQueue.entries()) {
+      const row = days.find(x => x.day === day)
+      if (row) { row.new_count += d.new; row.review_count += d.reviews; row.seconds += d.seconds }
+      else days.push({ day, new_count: d.new, review_count: d.reviews, seconds: d.seconds })
+    }
     Object.assign(app, { progress, profile, days })
   } catch (e) {
     app.error = e instanceof Error ? e.message : String(e)

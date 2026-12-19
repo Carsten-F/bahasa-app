@@ -44,11 +44,14 @@ export function currentVoice(): Promise<VoicePick> {
   return picked
 }
 
+// Chrome can garbage-collect a playing utterance and then never fire onend; holding it prevents that.
+let current: SpeechSynthesisUtterance | null = null
+
 export async function speak(text: string, opts: { slow?: boolean } = {}): Promise<void> {
   const { voice } = await currentVoice()
   if (typeof speechSynthesis === 'undefined') return
   speechSynthesis.cancel()
-  const u = new SpeechSynthesisUtterance(text)
+  const u = (current = new SpeechSynthesisUtterance(text))
   u.lang = voice?.lang.replace('_', '-') ?? 'ms-MY'
   if (voice) u.voice = voice
   u.rate = opts.slow ? 0.6 : 0.9

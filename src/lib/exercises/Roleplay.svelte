@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { onMount } from 'svelte'
   import type { Unit, Choice } from '../content/types'
   import { speak } from '../voice'
   import { shuffle } from './pick'
@@ -10,9 +11,10 @@
   let wrong = $state<Choice | null>(null)
   let choices = $state<Choice[]>([])
   let log: HTMLDivElement
+  let gone = false
 
   async function advance() {
-    while (shown < lines.length) {
+    while (shown < lines.length && !gone) {
       const l = lines[shown]
       if (l.speaker === 'user' && l.choices) {
         choices = shuffle(l.choices)
@@ -23,7 +25,7 @@
       queueMicrotask(() => log?.lastElementChild?.scrollIntoView({ behavior: 'smooth', block: 'end' }))
       await speak(l.ms, { slow })
     }
-    if (shown >= lines.length) onDone()
+    if (shown >= lines.length && !gone) onDone()
   }
 
   function pick(c: Choice) {
@@ -33,7 +35,8 @@
     speak(c.ms, { slow }).then(advance)
   }
 
-  $effect(() => { advance() })
+  // onMount, not $effect: advance() reads and writes `shown`, which would re-run an effect and start parallel loops.
+  onMount(() => { advance(); return () => { gone = true } })
 </script>
 
 <div class="rp">
