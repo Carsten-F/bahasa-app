@@ -1,0 +1,60 @@
+{
+  "id": "masa",
+  "stufe": 1,
+  "order": 5,
+  "title": "Zeit & Tage",
+  "cards": [
+    { "id": "hari-ini", "ms": "Hari ini", "de": "Heute", "emoji": "📆",
+      "beispiel_ms": "Hari ini saya sibuk.", "beispiel_de": "Heute bin ich beschäftigt." },
+    { "id": "esok", "ms": "Esok", "de": "Morgen", "emoji": "⏭️",
+      "beispiel_ms": "Jumpa esok!", "beispiel_de": "Bis morgen!" },
+    { "id": "semalam", "ms": "Semalam", "de": "Gestern", "emoji": "⏮️",
+      "beispiel_ms": "Semalam hujan lebat.", "beispiel_de": "Gestern hat es stark geregnet." },
+    { "id": "sekarang", "ms": "Sekarang", "de": "Jetzt", "emoji": "⏱️",
+      "beispiel_ms": "Saya sibuk sekarang.", "beispiel_de": "Ich bin gerade beschäftigt." },
+    { "id": "nanti", "ms": "Nanti", "de": "Später", "emoji": "⏳",
+      "beispiel_ms": "Nanti saya telefon.", "beispiel_de": "Ich rufe später an." },
+    { "id": "sekejap", "ms": "Sekejap", "de": "Einen Moment", "emoji": "✋",
+      "beispiel_ms": "Tunggu sekejap.", "beispiel_de": "Warte einen Moment." },
+    { "id": "minggu-depan", "ms": "Minggu depan", "de": "Nächste Woche", "emoji": "🗓️",
+      "beispiel_ms": "Kita jumpa minggu depan.", "beispiel_de": "Wir sehen uns nächste Woche." },
+    { "id": "isnin", "ms": "Isnin", "de": "Montag", "emoji": "1️⃣",
+      "beispiel_ms": "Mesyuarat pada hari Isnin.", "beispiel_de": "Das Meeting ist am Montag." },
+    { "id": "selasa", "ms": "Selasa", "de": "Dienstag", "emoji": "2️⃣",
+      "beispiel_ms": "Hari Selasa saya di ladang.", "beispiel_de": "Am Dienstag bin ich auf der Farm." },
+    { "id": "rabu", "ms": "Rabu", "de": "Mittwoch", "emoji": "3️⃣",
+      "beispiel_ms": "Rabu ini boleh?", "beispiel_de": "Geht es diesen Mittwoch?" },
+    { "id": "khamis", "ms": "Khamis", "de": "Donnerstag", "emoji": "4️⃣",
+      "beispiel_ms": "Hari Khamis saya ke Kuala Lumpur.", "beispiel_de": "Am Donnerstag fahre ich nach Kuala Lumpur." },
+    { "id": "jumaat", "ms": "Jumaat", "de": "Freitag", "emoji": "5️⃣",
+      "beispiel_ms": "Hari Jumaat ramai orang pergi ke masjid.", "beispiel_de": "Freitags gehen viele in die Moschee.", "hinweis": "Freitagmittag ist Gebetszeit – Termine dann vermeiden." },
+    { "id": "sabtu", "ms": "Sabtu", "de": "Samstag", "emoji": "6️⃣",
+      "beispiel_ms": "Hari Sabtu saya cuti.", "beispiel_de": "Samstag habe ich frei." },
+    { "id": "ahad", "ms": "Ahad", "de": "Sonntag", "emoji": "7️⃣",
+      "beispiel_ms": "Hari Ahad kita makan bersama.", "beispiel_de": "Am Sonntag essen wir zusammen." },
+    { "id": "pukul-lapan", "ms": "Pukul lapan pagi", "de": "Acht Uhr morgens", "emoji": "🕗",
+      "beispiel_ms": "Kerja mula pukul lapan pagi.", "beispiel_de": "Die Arbeit beginnt um acht Uhr morgens." },
+    { "id": "setengah", "ms": "Setengah", "de": "Halb", "emoji": "🕧",
+      "beispiel_ms": "Pukul tiga setengah.", "beispiel_de": "Halb vier (3:30).", "hinweis": "Achtung: „pukul tiga setengah“ = 3:30, nicht 2:30 wie im Deutschen." },
+    { "id": "sudah", "ms": "Sudah", "de": "Schon / bereits", "emoji": "✔️", "alt": ["Dah"],
+      "beispiel_ms": "Sudah makan?", "beispiel_de": "Hast du schon gegessen?", "hinweis": "„Sudah makan?“ ist auch eine typische Begrüßung." },
+    { "id": "belum", "ms": "Belum", "de": "Noch nicht", "emoji": "⏸️",
+      "beispiel_ms": "Belum, saya belum makan.", "beispiel_de": "Noch nicht, ich habe noch nicht gegessen." }
+  ],
+  "roleplay": {
+    "title": "Einen Termin ausmachen",
+    "lines": [
+      { "speaker": "app", "ms": "Bila kita boleh jumpa?", "de": "Wann können wir uns treffen?" },
+      { "speaker": "user", "ms": "Hari Isnin boleh?", "de": "Geht Montag?", "choices": [
+        { "ms": "Hari Isnin boleh?", "de": "Geht Montag?", "correct": true },
+        { "ms": "Semalam hujan.", "de": "Gestern hat es geregnet.", "correct": false }
+      ] },
+      { "speaker": "app", "ms": "Boleh. Pukul berapa?", "de": "Geht. Um wie viel Uhr?" },
+      { "speaker": "user", "ms": "Pukul sepuluh pagi.", "de": "Um zehn Uhr morgens.", "choices": [
+        { "ms": "Sudah makan?", "de": "Schon gegessen?", "correct": false },
+        { "ms": "Pukul sepuluh pagi.", "de": "Um zehn Uhr morgens.", "correct": true }
+      ] },
+      { "speaker": "app", "ms": "Baik, jumpa hari Isnin pukul sepuluh.", "de": "Gut, bis Montag um zehn." }
+    ]
+  }
+}

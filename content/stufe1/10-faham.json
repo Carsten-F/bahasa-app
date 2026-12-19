@@ -1,0 +1,56 @@
+{
+  "id": "faham",
+  "stufe": 1,
+  "order": 10,
+  "title": "Verständnishilfen",
+  "cards": [
+    { "id": "tak-faham", "ms": "Saya tak faham", "de": "Ich verstehe nicht", "emoji": "🤷", "alt": ["Saya tidak faham"],
+      "beispiel_ms": "Maaf, saya tak faham.", "beispiel_de": "Entschuldigung, ich verstehe nicht." },
+    { "id": "faham", "ms": "Saya faham", "de": "Ich verstehe", "emoji": "💡",
+      "beispiel_ms": "Okey, saya faham sekarang.", "beispiel_de": "Okay, jetzt verstehe ich." },
+    { "id": "boleh-ulang", "ms": "Boleh ulang?", "de": "Kannst du das wiederholen?", "emoji": "🔁", "alt": ["Boleh ulang sekali lagi?"],
+      "beispiel_ms": "Maaf, boleh ulang sekali lagi?", "beispiel_de": "Entschuldigung, kannst du das noch einmal sagen?" },
+    { "id": "perlahan-sikit", "ms": "Perlahan sikit", "de": "Etwas langsamer, bitte", "emoji": "🐢",
+      "beispiel_ms": "Boleh cakap perlahan sikit?", "beispiel_de": "Kannst du etwas langsamer sprechen?" },
+    { "id": "apa-maksud", "ms": "Apa maksud …?", "de": "Was bedeutet …?", "emoji": "📖",
+      "beispiel_ms": "Apa maksud „bungkus“?", "beispiel_de": "Was bedeutet „bungkus“?" },
+    { "id": "macam-mana-sebut", "ms": "Macam mana nak sebut?", "de": "Wie spricht man das aus?", "emoji": "👄",
+      "beispiel_ms": "Macam mana nak sebut perkataan ini?", "beispiel_de": "Wie spricht man dieses Wort aus?" },
+    { "id": "boleh-tulis", "ms": "Boleh tulis?", "de": "Kannst du es aufschreiben?", "emoji": "✍️",
+      "beispiel_ms": "Boleh tulis di sini?", "beispiel_de": "Kannst du es hier aufschreiben?" },
+    { "id": "cakap-inggeris", "ms": "Boleh cakap bahasa Inggeris?", "de": "Sprichst du Englisch?", "emoji": "🇬🇧",
+      "beispiel_ms": "Maaf, boleh cakap bahasa Inggeris?", "beispiel_de": "Entschuldigung, sprichst du Englisch?" },
+    { "id": "dalam-bahasa-melayu", "ms": "Dalam bahasa Melayu", "de": "Auf Malaiisch", "emoji": "🇲🇾",
+      "beispiel_ms": "Apa ini dalam bahasa Melayu?", "beispiel_de": "Was heißt das auf Malaiisch?" },
+    { "id": "betul", "ms": "Betul", "de": "Richtig", "emoji": "✔️",
+      "beispiel_ms": "Betul ke?", "beispiel_de": "Wirklich? / Stimmt das?", "hinweis": "„ke“ am Ende macht eine Ja/Nein-Frage (umgangssprachlich)." },
+    { "id": "salah", "ms": "Salah", "de": "Falsch", "emoji": "❌",
+      "beispiel_ms": "Maaf, saya salah.", "beispiel_de": "Entschuldigung, ich habe mich geirrt." },
+    { "id": "contohnya", "ms": "Contohnya", "de": "Zum Beispiel", "emoji": "🧩",
+      "beispiel_ms": "Contohnya, nasi lemak.", "beispiel_de": "Zum Beispiel Nasi Lemak." },
+    { "id": "tunggu-sekejap", "ms": "Tunggu sekejap", "de": "Warte kurz", "emoji": "⏸️",
+      "beispiel_ms": "Tunggu sekejap, saya cari.", "beispiel_de": "Warte kurz, ich suche es." },
+    { "id": "cakap", "ms": "Cakap", "de": "Sprechen, sagen", "emoji": "💬",
+      "beispiel_ms": "Dia cakap apa?", "beispiel_de": "Was hat er/sie gesagt?" },
+    { "id": "belajar", "ms": "Belajar", "de": "Lernen", "emoji": "🎓",
+      "beispiel_ms": "Saya belajar setiap hari.", "beispiel_de": "Ich lerne jeden Tag." },
+    { "id": "lagi", "ms": "Sekali lagi", "de": "Noch einmal", "emoji": "🔂",
+      "beispiel_ms": "Sekali lagi, tolong.", "beispiel_de": "Noch einmal, bitte." }
+  ],
+  "roleplay": {
+    "title": "Wenn man nicht versteht",
+    "lines": [
+      { "speaker": "app", "ms": "Esok kita jumpa di ladang pukul tujuh setengah pagi.", "de": "Morgen treffen wir uns um halb acht auf der Farm." },
+      { "speaker": "user", "ms": "Maaf, boleh cakap perlahan sikit?", "de": "Entschuldigung, kannst du etwas langsamer sprechen?", "choices": [
+        { "ms": "Maaf, boleh cakap perlahan sikit?", "de": "Entschuldigung, kannst du etwas langsamer sprechen?", "correct": true },
+        { "ms": "Sedapnya!", "de": "Wie lecker!", "correct": false }
+      ] },
+      { "speaker": "app", "ms": "Esok. Di ladang. Pukul tujuh setengah.", "de": "Morgen. Auf der Farm. Halb acht." },
+      { "speaker": "user", "ms": "Okey, saya faham. Terima kasih.", "de": "Okay, ich verstehe. Danke.", "choices": [
+        { "ms": "Saya tak suka.", "de": "Ich mag das nicht.", "correct": false },
+        { "ms": "Okey, saya faham. Terima kasih.", "de": "Okay, ich verstehe. Danke.", "correct": true }
+      ] },
+      { "speaker": "app", "ms": "Sama-sama. Jumpa esok!", "de": "Gern. Bis morgen!" }
+    ]
+  }
+}

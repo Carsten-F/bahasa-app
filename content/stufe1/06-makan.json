@@ -1,0 +1,65 @@
+{
+  "id": "makan",
+  "stufe": 1,
+  "order": 6,
+  "title": "Essen & Trinken",
+  "cards": [
+    { "id": "makan", "ms": "Makan", "de": "Essen", "emoji": "🍽️",
+      "beispiel_ms": "Jom makan!", "beispiel_de": "Lass uns essen gehen!", "hinweis": "„Jom“ = los, lass uns." },
+    { "id": "minum", "ms": "Minum", "de": "Trinken", "emoji": "🥤",
+      "beispiel_ms": "Nak minum apa?", "beispiel_de": "Was möchtest du trinken?" },
+    { "id": "air", "ms": "Air", "de": "Wasser", "emoji": "💧",
+      "beispiel_ms": "Air kosong, satu.", "beispiel_de": "Ein Wasser, bitte.", "hinweis": "„Air kosong“ = einfaches Wasser." },
+    { "id": "kopi", "ms": "Kopi", "de": "Kaffee", "emoji": "☕",
+      "beispiel_ms": "Kopi O ais, satu.", "beispiel_de": "Einen schwarzen Eiskaffee.", "hinweis": "Kopi O = schwarz mit Zucker; Kopi = mit Kondensmilch." },
+    { "id": "teh-tarik", "ms": "Teh tarik", "de": "Gezogener Milchtee", "emoji": "🍵",
+      "beispiel_ms": "Teh tarik kurang manis.", "beispiel_de": "Teh tarik, weniger süß." },
+    { "id": "nasi-lemak", "ms": "Nasi lemak", "de": "Kokosreis (Nationalgericht)", "emoji": "🍚",
+      "beispiel_ms": "Nasi lemak ini sedap.", "beispiel_de": "Dieser Nasi Lemak ist lecker." },
+    { "id": "roti-canai", "ms": "Roti canai", "de": "Fladenbrot mit Curry", "emoji": "🫓",
+      "beispiel_ms": "Roti canai dua, kuah campur.", "beispiel_de": "Zwei Roti Canai, gemischte Soße." },
+    { "id": "ayam", "ms": "Ayam", "de": "Huhn", "emoji": "🍗",
+      "beispiel_ms": "Saya nak nasi ayam.", "beispiel_de": "Ich möchte Hühnerreis." },
+    { "id": "ikan", "ms": "Ikan", "de": "Fisch", "emoji": "🐟",
+      "beispiel_ms": "Ikan bakar sedap.", "beispiel_de": "Gegrillter Fisch ist lecker." },
+    { "id": "sayur", "ms": "Sayur", "de": "Gemüse", "emoji": "🥬",
+      "beispiel_ms": "Tambah sayur, tolong.", "beispiel_de": "Bitte mehr Gemüse." },
+    { "id": "sedap", "ms": "Sedap", "de": "Lecker", "emoji": "😋",
+      "beispiel_ms": "Sedapnya!", "beispiel_de": "Wie lecker!" },
+    { "id": "lapar", "ms": "Lapar", "de": "Hungrig", "emoji": "🤤",
+      "beispiel_ms": "Saya lapar.", "beispiel_de": "Ich habe Hunger." },
+    { "id": "dahaga", "ms": "Dahaga", "de": "Durstig", "emoji": "🥵", "alt": ["Haus"],
+      "beispiel_ms": "Saya dahaga, nak air.", "beispiel_de": "Ich habe Durst, ich möchte Wasser.", "hinweis": "Umgangssprachlich auch „haus“." },
+    { "id": "kurang-manis", "ms": "Kurang manis", "de": "Weniger süß", "emoji": "🍬",
+      "beispiel_ms": "Kopi kurang manis, ya.", "beispiel_de": "Den Kaffee weniger süß, bitte." },
+    { "id": "tak-pedas", "ms": "Tak pedas", "de": "Nicht scharf", "emoji": "🌶️",
+      "beispiel_ms": "Boleh buat tak pedas?", "beispiel_de": "Kann man es nicht scharf machen?" },
+    { "id": "bungkus", "ms": "Bungkus", "de": "Zum Mitnehmen", "emoji": "🥡",
+      "beispiel_ms": "Makan sini atau bungkus?", "beispiel_de": "Hier essen oder mitnehmen?" },
+    { "id": "kira", "ms": "Kira", "de": "Die Rechnung, bitte", "emoji": "🧾",
+      "beispiel_ms": "Bos, kira!", "beispiel_de": "Chef, die Rechnung bitte!", "hinweis": "Im Mamak-Lokal ruft man den Kellner locker „bos“." },
+    { "id": "mamak", "ms": "Kedai mamak", "de": "Indisch-muslimisches Straßenlokal", "emoji": "🏪",
+      "beispiel_ms": "Jom pergi kedai mamak.", "beispiel_de": "Lass uns ins Mamak gehen." }
+  ],
+  "roleplay": {
+    "title": "Im Mamak-Lokal",
+    "lines": [
+      { "speaker": "app", "ms": "Nak minum apa, bos?", "de": "Was möchtest du trinken, Chef?" },
+      { "speaker": "user", "ms": "Teh tarik satu, kurang manis.", "de": "Einen Teh Tarik, weniger süß.", "choices": [
+        { "ms": "Teh tarik satu, kurang manis.", "de": "Einen Teh Tarik, weniger süß.", "correct": true },
+        { "ms": "Saya tinggal di sini.", "de": "Ich wohne hier.", "correct": false }
+      ] },
+      { "speaker": "app", "ms": "Makan apa?", "de": "Was isst du?" },
+      { "speaker": "user", "ms": "Roti canai dua.", "de": "Zwei Roti Canai.", "choices": [
+        { "ms": "Saya dahaga.", "de": "Ich habe Durst.", "correct": false },
+        { "ms": "Roti canai dua.", "de": "Zwei Roti Canai.", "correct": true }
+      ] },
+      { "speaker": "app", "ms": "Makan sini atau bungkus?", "de": "Hier essen oder mitnehmen?" },
+      { "speaker": "user", "ms": "Makan sini.", "de": "Hier essen.", "choices": [
+        { "ms": "Makan sini.", "de": "Hier essen.", "correct": true },
+        { "ms": "Selamat malam.", "de": "Gute Nacht.", "correct": false }
+      ] },
+      { "speaker": "app", "ms": "Okey, sekejap ya.", "de": "Okay, einen Moment." }
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "nombor",
+  "stufe": 1,
+  "order": 4,
+  "title": "Zahlen",
+  "cards": [
+    { "id": "n-kosong", "ms": "Kosong", "de": "Null", "emoji": "0️⃣", "alt": ["Sifar"],
+      "beispiel_ms": "Nombor telefon saya kosong satu dua …", "beispiel_de": "Meine Telefonnummer ist null eins zwei …" },
+    { "id": "n-satu", "ms": "Satu", "de": "Eins", "emoji": "1️⃣",
+      "beispiel_ms": "Satu kopi, tolong.", "beispiel_de": "Einen Kaffee, bitte." },
+    { "id": "n-dua", "ms": "Dua", "de": "Zwei", "emoji": "2️⃣",
+      "beispiel_ms": "Dua orang.", "beispiel_de": "Zwei Personen." },
+    { "id": "n-tiga", "ms": "Tiga", "de": "Drei", "emoji": "3️⃣",
+      "beispiel_ms": "Tiga hari lagi.", "beispiel_de": "Noch drei Tage." },
+    { "id": "n-empat", "ms": "Empat", "de": "Vier", "emoji": "4️⃣",
+      "beispiel_ms": "Pukul empat petang.", "beispiel_de": "Vier Uhr nachmittags." },
+    { "id": "n-lima", "ms": "Lima", "de": "Fünf", "emoji": "5️⃣",
+      "beispiel_ms": "Lima minit lagi.", "beispiel_de": "Noch fünf Minuten." },
+    { "id": "n-enam", "ms": "Enam", "de": "Sechs", "emoji": "6️⃣",
+      "beispiel_ms": "Enam ringgit.", "beispiel_de": "Sechs Ringgit." },
+    { "id": "n-tujuh", "ms": "Tujuh", "de": "Sieben", "emoji": "7️⃣",
+      "beispiel_ms": "Tujuh hari seminggu.", "beispiel_de": "Sieben Tage pro Woche." },
+    { "id": "n-lapan", "ms": "Lapan", "de": "Acht", "emoji": "8️⃣",
+      "beispiel_ms": "Pukul lapan pagi.", "beispiel_de": "Acht Uhr morgens.", "hinweis": "Malaysisch „lapan“, nicht indonesisch „delapan“." },
+    { "id": "n-sembilan", "ms": "Sembilan", "de": "Neun", "emoji": "9️⃣",
+      "beispiel_ms": "Sembilan orang pekerja.", "beispiel_de": "Neun Mitarbeiter." },
+    { "id": "n-sepuluh", "ms": "Sepuluh", "de": "Zehn", "emoji": "🔟",
+      "beispiel_ms": "Sepuluh ringgit.", "beispiel_de": "Zehn Ringgit." },
+    { "id": "n-sebelas", "ms": "Sebelas", "de": "Elf", "emoji": "🔢",
+      "beispiel_ms": "Pukul sebelas.", "beispiel_de": "Elf Uhr.", "hinweis": "11–19: Zahl + „belas“, z. B. dua belas = 12." },
+    { "id": "n-dua-belas", "ms": "Dua belas", "de": "Zwölf", "emoji": "🕛",
+      "beispiel_ms": "Pukul dua belas tengah hari.", "beispiel_de": "Zwölf Uhr mittags." },
+    { "id": "n-dua-puluh", "ms": "Dua puluh", "de": "Zwanzig", "emoji": "💯",
+      "beispiel_ms": "Dua puluh ringgit.", "beispiel_de": "Zwanzig Ringgit.", "hinweis": "Zehner: Zahl + „puluh“; 25 = dua puluh lima." },
+    { "id": "n-seratus", "ms": "Seratus", "de": "Hundert", "emoji": "💵",
+      "beispiel_ms": "Seratus ringgit.", "beispiel_de": "Hundert Ringgit." },
+    { "id": "n-seribu", "ms": "Seribu", "de": "Tausend", "emoji": "💰",
+      "beispiel_ms": "Seribu pokok.", "beispiel_de": "Tausend Bäume." },
+    { "id": "ringgit", "ms": "Ringgit", "de": "Ringgit (Währung)", "emoji": "🇲🇾",
+      "beispiel_ms": "Semua lima puluh ringgit.", "beispiel_de": "Zusammen fünfzig Ringgit." }
+  ],
+  "roleplay": {
+    "title": "Am Marktstand",
+    "lines": [
+      { "speaker": "app", "ms": "Nak beli apa, encik?", "de": "Was möchten Sie kaufen?" },
+      { "speaker": "user", "ms": "Berapa harga durian ini?", "de": "Was kostet diese Durian?", "choices": [
+        { "ms": "Berapa harga durian ini?", "de": "Was kostet diese Durian?", "correct": true },
+        { "ms": "Pukul berapa sekarang?", "de": "Wie spät ist es?", "correct": false }
+      ] },
+      { "speaker": "app", "ms": "Dua puluh ringgit satu.", "de": "Zwanzig Ringgit das Stück." },
+      { "speaker": "user", "ms": "Saya nak dua.", "de": "Ich möchte zwei.", "choices": [
+        { "ms": "Saya nak sepuluh.", "de": "Ich möchte zehn.", "correct": false },
+        { "ms": "Saya nak dua.", "de": "Ich möchte zwei.", "correct": true }
+      ] },
+      { "speaker": "app", "ms": "Semua empat puluh ringgit. Terima kasih!", "de": "Zusammen vierzig Ringgit. Danke!" }
+    ]
+  }
+}

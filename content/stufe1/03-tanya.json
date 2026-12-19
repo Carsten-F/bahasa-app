@@ -1,0 +1,54 @@
+{
+  "id": "tanya",
+  "stufe": 1,
+  "order": 3,
+  "title": "Fragewörter",
+  "cards": [
+    { "id": "apa", "ms": "Apa", "de": "Was", "emoji": "❔",
+      "beispiel_ms": "Apa ini?", "beispiel_de": "Was ist das?" },
+    { "id": "siapa", "ms": "Siapa", "de": "Wer", "emoji": "🕵️",
+      "beispiel_ms": "Siapa dia?", "beispiel_de": "Wer ist er/sie?" },
+    { "id": "di-mana", "ms": "Di mana", "de": "Wo", "emoji": "📍",
+      "beispiel_ms": "Tandas di mana?", "beispiel_de": "Wo ist die Toilette?" },
+    { "id": "ke-mana", "ms": "Ke mana", "de": "Wohin", "emoji": "➡️",
+      "beispiel_ms": "Awak nak pergi ke mana?", "beispiel_de": "Wohin willst du gehen?", "hinweis": "„nak“ = wollen (kurz für „hendak“)." },
+    { "id": "dari-mana-q", "ms": "Dari mana", "de": "Woher", "emoji": "⬅️",
+      "beispiel_ms": "Awak datang dari mana?", "beispiel_de": "Woher kommst du gerade?" },
+    { "id": "bila", "ms": "Bila", "de": "Wann", "emoji": "📅",
+      "beispiel_ms": "Bila mesyuarat?", "beispiel_de": "Wann ist das Meeting?" },
+    { "id": "berapa", "ms": "Berapa", "de": "Wie viel / wie viele", "emoji": "🔢",
+      "beispiel_ms": "Berapa orang?", "beispiel_de": "Wie viele Personen?" },
+    { "id": "berapa-harga", "ms": "Berapa harga?", "de": "Was kostet das?", "emoji": "🏷️", "alt": ["Berapa harganya?"],
+      "beispiel_ms": "Berapa harga kopi ini?", "beispiel_de": "Was kostet dieser Kaffee?" },
+    { "id": "kenapa", "ms": "Kenapa", "de": "Warum", "emoji": "🤔", "alt": ["Mengapa"],
+      "beispiel_ms": "Kenapa awak penat?", "beispiel_de": "Warum bist du müde?" },
+    { "id": "bagaimana", "ms": "Bagaimana", "de": "Wie", "emoji": "🛠️", "alt": ["Macam mana"],
+      "beispiel_ms": "Bagaimana dengan projek itu?", "beispiel_de": "Wie steht es mit dem Projekt?", "hinweis": "Umgangssprachlich: „macam mana“." },
+    { "id": "yang-mana", "ms": "Yang mana", "de": "Welche(r/s)", "emoji": "☝️",
+      "beispiel_ms": "Yang mana satu?", "beispiel_de": "Welches davon?" },
+    { "id": "pukul-berapa", "ms": "Pukul berapa?", "de": "Um wie viel Uhr? / Wie spät?", "emoji": "🕒",
+      "beispiel_ms": "Pukul berapa sekarang?", "beispiel_de": "Wie spät ist es jetzt?" },
+    { "id": "boleh", "ms": "Boleh", "de": "Können / dürfen", "emoji": "✅",
+      "beispiel_ms": "Boleh saya duduk di sini?", "beispiel_de": "Darf ich mich hier hinsetzen?" },
+    { "id": "ada", "ms": "Ada", "de": "Es gibt / haben", "emoji": "📦",
+      "beispiel_ms": "Ada wifi di sini?", "beispiel_de": "Gibt es hier WLAN?" },
+    { "id": "ini-itu", "ms": "Itu", "de": "Das (dort)", "emoji": "👆",
+      "beispiel_ms": "Apa itu?", "beispiel_de": "Was ist das dort?" }
+  ],
+  "roleplay": {
+    "title": "Im Hotel nachfragen",
+    "lines": [
+      { "speaker": "app", "ms": "Selamat pagi. Boleh saya bantu?", "de": "Guten Morgen. Kann ich helfen?" },
+      { "speaker": "user", "ms": "Tandas di mana?", "de": "Wo ist die Toilette?", "choices": [
+        { "ms": "Tandas di mana?", "de": "Wo ist die Toilette?", "correct": true },
+        { "ms": "Siapa dia?", "de": "Wer ist das?", "correct": false }
+      ] },
+      { "speaker": "app", "ms": "Di sana, sebelah kiri.", "de": "Dort drüben, links." },
+      { "speaker": "user", "ms": "Terima kasih. Pukul berapa sarapan?", "de": "Danke. Um wie viel Uhr ist Frühstück?", "choices": [
+        { "ms": "Berapa harga?", "de": "Was kostet das?", "correct": false },
+        { "ms": "Terima kasih. Pukul berapa sarapan?", "de": "Danke. Um wie viel Uhr ist Frühstück?", "correct": true }
+      ] },
+      { "speaker": "app", "ms": "Pukul tujuh sampai pukul sepuluh.", "de": "Von sieben bis zehn Uhr." }
+    ]
+  }
+}

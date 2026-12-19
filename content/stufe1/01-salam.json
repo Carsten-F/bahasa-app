@@ -5,15 +5,41 @@
   "title": "Grüßen & Höflichkeit",
   "cards": [
     { "id": "selamat-pagi", "ms": "Selamat pagi", "de": "Guten Morgen", "emoji": "🌅",
-      "beispiel_ms": "Selamat pagi, encik.", "beispiel_de": "Guten Morgen, mein Herr." },
+      "beispiel_ms": "Selamat pagi, encik.", "beispiel_de": "Guten Morgen, mein Herr.", "hinweis": "Bis etwa 11 Uhr." },
+    { "id": "selamat-tengah-hari", "ms": "Selamat tengah hari", "de": "Guten Tag (mittags)", "emoji": "☀️",
+      "beispiel_ms": "Selamat tengah hari, semua.", "beispiel_de": "Guten Tag, alle zusammen.", "hinweis": "Etwa 11 bis 15 Uhr." },
+    { "id": "selamat-petang", "ms": "Selamat petang", "de": "Guten Nachmittag", "emoji": "🌇",
+      "beispiel_ms": "Selamat petang, puan.", "beispiel_de": "Guten Nachmittag, meine Dame.", "hinweis": "Etwa 15 bis 19 Uhr." },
+    { "id": "selamat-malam", "ms": "Selamat malam", "de": "Guten Abend / Gute Nacht", "emoji": "🌙",
+      "beispiel_ms": "Selamat malam, jumpa esok.", "beispiel_de": "Gute Nacht, bis morgen." },
+    { "id": "apa-khabar", "ms": "Apa khabar?", "de": "Wie geht es dir/Ihnen?", "emoji": "👋",
+      "beispiel_ms": "Apa khabar, puan?", "beispiel_de": "Wie geht es Ihnen, meine Dame?" },
+    { "id": "khabar-baik", "ms": "Khabar baik", "de": "Mir geht es gut", "emoji": "😊", "alt": ["Baik"],
+      "beispiel_ms": "Khabar baik, terima kasih.", "beispiel_de": "Mir geht es gut, danke." },
     { "id": "terima-kasih", "ms": "Terima kasih", "de": "Danke", "emoji": "🙏",
       "beispiel_ms": "Terima kasih banyak!", "beispiel_de": "Vielen Dank!" },
     { "id": "sama-sama", "ms": "Sama-sama", "de": "Gern geschehen", "emoji": "🤝",
       "beispiel_ms": "Terima kasih. – Sama-sama.", "beispiel_de": "Danke. – Gern geschehen." },
-    { "id": "apa-khabar", "ms": "Apa khabar?", "de": "Wie geht es dir/Ihnen?", "emoji": "👋",
-      "beispiel_ms": "Apa khabar, puan?", "beispiel_de": "Wie geht es Ihnen, meine Dame?" },
-    { "id": "khabar-baik", "ms": "Khabar baik", "de": "Mir geht es gut", "emoji": "😊", "alt": ["Baik"],
-      "beispiel_ms": "Khabar baik, terima kasih.", "beispiel_de": "Mir geht es gut, danke." }
+    { "id": "maaf", "ms": "Maaf", "de": "Entschuldigung", "emoji": "😔",
+      "beispiel_ms": "Maaf, saya lambat.", "beispiel_de": "Entschuldigung, ich bin spät dran." },
+    { "id": "tumpang-lalu", "ms": "Tumpang lalu", "de": "Darf ich mal vorbei?", "emoji": "🚶",
+      "beispiel_ms": "Maaf, tumpang lalu.", "beispiel_de": "Entschuldigung, darf ich mal vorbei?" },
+    { "id": "tolong", "ms": "Tolong", "de": "Bitte (um Hilfe)", "emoji": "🆘",
+      "beispiel_ms": "Tolong tutup pintu.", "beispiel_de": "Bitte mach die Tür zu.", "hinweis": "„Tolong“ = jemanden um etwas bitten." },
+    { "id": "sila", "ms": "Sila", "de": "Bitte (einladend)", "emoji": "🫴",
+      "beispiel_ms": "Sila duduk.", "beispiel_de": "Bitte setzen Sie sich.", "hinweis": "„Sila“ = jemandem etwas anbieten." },
+    { "id": "ya", "ms": "Ya", "de": "Ja", "emoji": "👍",
+      "beispiel_ms": "Ya, betul.", "beispiel_de": "Ja, richtig." },
+    { "id": "tidak", "ms": "Tidak", "de": "Nein / nicht", "emoji": "👎", "alt": ["Tak"],
+      "beispiel_ms": "Tidak, terima kasih.", "beispiel_de": "Nein, danke.", "hinweis": "Im Gespräch fast immer kurz: „tak“." },
+    { "id": "tak-apa", "ms": "Tak apa", "de": "Kein Problem / Macht nichts", "emoji": "😌", "alt": ["Tidak apa-apa"],
+      "beispiel_ms": "Maaf! – Tak apa.", "beispiel_de": "Entschuldigung! – Macht nichts." },
+    { "id": "jumpa-lagi", "ms": "Jumpa lagi", "de": "Bis bald", "emoji": "🔁",
+      "beispiel_ms": "Okey, jumpa lagi!", "beispiel_de": "Okay, bis bald!" },
+    { "id": "selamat-tinggal", "ms": "Selamat tinggal", "de": "Auf Wiedersehen (wer geht, sagt es)", "emoji": "🚪",
+      "beispiel_ms": "Selamat tinggal, semua.", "beispiel_de": "Auf Wiedersehen, alle zusammen.", "hinweis": "Wer bleibt, antwortet „Selamat jalan“." },
+    { "id": "selamat-jalan", "ms": "Selamat jalan", "de": "Gute Reise / Auf Wiedersehen (wer bleibt, sagt es)", "emoji": "🛣️",
+      "beispiel_ms": "Selamat jalan, hati-hati.", "beispiel_de": "Komm gut heim, pass auf dich auf." }
   ],
   "roleplay": {
     "title": "Morgens im Büro",
@@ -21,7 +47,12 @@
       { "speaker": "app", "ms": "Selamat pagi! Apa khabar?", "de": "Guten Morgen! Wie geht's?" },
       { "speaker": "user", "ms": "Khabar baik, terima kasih.", "de": "Gut, danke.", "choices": [
         { "ms": "Khabar baik, terima kasih.", "de": "Gut, danke.", "correct": true },
-        { "ms": "Sama-sama.", "de": "Gern geschehen.", "correct": false }
+        { "ms": "Selamat jalan.", "de": "Gute Reise.", "correct": false }
+      ] },
+      { "speaker": "app", "ms": "Sila duduk. Nak minum kopi?", "de": "Setz dich. Möchtest du Kaffee?" },
+      { "speaker": "user", "ms": "Ya, terima kasih.", "de": "Ja, danke.", "choices": [
+        { "ms": "Maaf, tumpang lalu.", "de": "Entschuldigung, darf ich vorbei?", "correct": false },
+        { "ms": "Ya, terima kasih.", "de": "Ja, danke.", "correct": true }
       ] },
       { "speaker": "app", "ms": "Sama-sama!", "de": "Gern geschehen!" }
     ]

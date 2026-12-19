@@ -1,0 +1,60 @@
+{
+  "id": "berbual",
+  "stufe": 1,
+  "order": 9,
+  "title": "Smalltalk",
+  "cards": [
+    { "id": "cuaca", "ms": "Cuaca", "de": "Wetter", "emoji": "🌤️",
+      "beispiel_ms": "Cuaca hari ini panas.", "beispiel_de": "Das Wetter ist heute heiß." },
+    { "id": "panas", "ms": "Panas", "de": "Heiß", "emoji": "🔥",
+      "beispiel_ms": "Panasnya hari ini!", "beispiel_de": "Ist das heiß heute!" },
+    { "id": "hujan", "ms": "Hujan", "de": "Regen / regnen", "emoji": "🌧️",
+      "beispiel_ms": "Petang nanti hujan.", "beispiel_de": "Heute Nachmittag regnet es." },
+    { "id": "sejuk", "ms": "Sejuk", "de": "Kalt, kühl", "emoji": "❄️",
+      "beispiel_ms": "Di Cameron Highlands sejuk.", "beispiel_de": "In den Cameron Highlands ist es kühl." },
+    { "id": "hujung-minggu", "ms": "Hujung minggu", "de": "Wochenende", "emoji": "🎉",
+      "beispiel_ms": "Hujung minggu ini buat apa?", "beispiel_de": "Was machst du dieses Wochenende?" },
+    { "id": "suka", "ms": "Suka", "de": "Mögen", "emoji": "❤️",
+      "beispiel_ms": "Saya suka makanan Malaysia.", "beispiel_de": "Ich mag malaysisches Essen." },
+    { "id": "tak-suka", "ms": "Tak suka", "de": "Nicht mögen", "emoji": "🙅",
+      "beispiel_ms": "Saya tak suka durian.", "beispiel_de": "Ich mag keine Durian." },
+    { "id": "hobi", "ms": "Hobi", "de": "Hobby", "emoji": "🎯",
+      "beispiel_ms": "Apa hobi awak?", "beispiel_de": "Was ist dein Hobby?" },
+    { "id": "main-golf", "ms": "Main golf", "de": "Golf spielen", "emoji": "⛳",
+      "beispiel_ms": "Hari Ahad saya main golf.", "beispiel_de": "Sonntags spiele ich Golf." },
+    { "id": "bola-sepak", "ms": "Bola sepak", "de": "Fußball", "emoji": "⚽",
+      "beispiel_ms": "Awak suka bola sepak?", "beispiel_de": "Magst du Fußball?" },
+    { "id": "membaca", "ms": "Membaca", "de": "Lesen", "emoji": "📖", "alt": ["Baca"],
+      "beispiel_ms": "Saya suka membaca.", "beispiel_de": "Ich lese gern." },
+    { "id": "jalan-jalan", "ms": "Jalan-jalan", "de": "Spazieren, herumfahren", "emoji": "🚶‍♂️",
+      "beispiel_ms": "Kita jalan-jalan di Melaka.", "beispiel_de": "Wir bummeln durch Melaka." },
+    { "id": "pantai", "ms": "Pantai", "de": "Strand", "emoji": "🏝️",
+      "beispiel_ms": "Jom pergi pantai!", "beispiel_de": "Lass uns an den Strand fahren!" },
+    { "id": "seronok", "ms": "Seronok", "de": "Spaßig, schön", "emoji": "🥳",
+      "beispiel_ms": "Seronok sangat!", "beispiel_de": "Das macht richtig Spaß!" },
+    { "id": "penat", "ms": "Penat", "de": "Müde, erschöpft", "emoji": "😮‍💨",
+      "beispiel_ms": "Saya penat hari ini.", "beispiel_de": "Ich bin heute müde." },
+    { "id": "bagus", "ms": "Bagus", "de": "Gut, toll", "emoji": "🌟",
+      "beispiel_ms": "Bagus! Terima kasih.", "beispiel_de": "Toll! Danke." },
+    { "id": "sangat", "ms": "Sangat", "de": "Sehr", "emoji": "➕",
+      "beispiel_ms": "Sangat cantik!", "beispiel_de": "Sehr schön!", "hinweis": "Umgangssprachlich oft danach: „cantik sangat“." },
+    { "id": "lah", "ms": "Okey lah", "de": "Na gut / okay (weich)", "emoji": "🙂",
+      "beispiel_ms": "Okey lah, jumpa esok.", "beispiel_de": "Na gut, bis morgen.", "hinweis": "„lah“ macht Sätze weicher und freundlicher – typisch malaysisch." }
+  ],
+  "roleplay": {
+    "title": "Plaudern am Montag",
+    "lines": [
+      { "speaker": "app", "ms": "Hujung minggu buat apa?", "de": "Was hast du am Wochenende gemacht?" },
+      { "speaker": "user", "ms": "Saya pergi pantai. Seronok sangat!", "de": "Ich war am Strand. Hat viel Spaß gemacht!", "choices": [
+        { "ms": "Saya pergi pantai. Seronok sangat!", "de": "Ich war am Strand. Hat viel Spaß gemacht!", "correct": true },
+        { "ms": "Mesyuarat pukul dua.", "de": "Meeting um zwei.", "correct": false }
+      ] },
+      { "speaker": "app", "ms": "Bagus! Cuaca okey?", "de": "Schön! War das Wetter okay?" },
+      { "speaker": "user", "ms": "Panas, tapi petang hujan.", "de": "Heiß, aber nachmittags hat es geregnet.", "choices": [
+        { "ms": "Saya tak suka durian.", "de": "Ich mag keine Durian.", "correct": false },
+        { "ms": "Panas, tapi petang hujan.", "de": "Heiß, aber nachmittags hat es geregnet.", "correct": true }
+      ] },
+      { "speaker": "app", "ms": "Biasalah Malaysia!", "de": "Typisch Malaysia!" }
+    ]
+  }
+}
