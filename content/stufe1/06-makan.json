@@ -11,7 +11,7 @@
     { "id": "air", "ms": "Air", "de": "Wasser", "emoji": "💧",
       "beispiel_ms": "Air kosong, satu.", "beispiel_de": "Ein Wasser, bitte.", "hinweis": "„Air kosong“ = einfaches Wasser." },
     { "id": "kopi", "ms": "Kopi", "de": "Kaffee", "emoji": "☕",
-      "beispiel_ms": "Kopi O ais, satu.", "beispiel_de": "Einen schwarzen Eiskaffee.", "hinweis": "Kopi O = schwarz mit Zucker; Kopi = mit Kondensmilch." },
+      "beispiel_ms": "Kopi O ais, satu.", "beispiel_de": "Einen schwarzen Eiskaffee mit Zucker.", "hinweis": "Kopi O = schwarz mit Zucker; Kopi = mit Kondensmilch." },
     { "id": "teh-tarik", "ms": "Teh tarik", "de": "Gezogener Milchtee", "emoji": "🍵",
       "beispiel_ms": "Teh tarik kurang manis.", "beispiel_de": "Teh tarik, weniger süß." },
     { "id": "nasi-lemak", "ms": "Nasi lemak", "de": "Kokosreis (Nationalgericht)", "emoji": "🍚",
@@ -23,7 +23,7 @@
     { "id": "ikan", "ms": "Ikan", "de": "Fisch", "emoji": "🐟",
       "beispiel_ms": "Ikan bakar sedap.", "beispiel_de": "Gegrillter Fisch ist lecker." },
     { "id": "sayur", "ms": "Sayur", "de": "Gemüse", "emoji": "🥬",
-      "beispiel_ms": "Tambah sayur, tolong.", "beispiel_de": "Bitte mehr Gemüse." },
+      "beispiel_ms": "Tolong tambah sayur.", "beispiel_de": "Bitte mehr Gemüse." },
     { "id": "sedap", "ms": "Sedap", "de": "Lecker", "emoji": "😋",
       "beispiel_ms": "Sedapnya!", "beispiel_de": "Wie lecker!" },
     { "id": "lapar", "ms": "Lapar", "de": "Hungrig", "emoji": "🤤",
@@ -33,7 +33,7 @@
     { "id": "kurang-manis", "ms": "Kurang manis", "de": "Weniger süß", "emoji": "🍬",
       "beispiel_ms": "Kopi kurang manis, ya.", "beispiel_de": "Den Kaffee weniger süß, bitte." },
     { "id": "tak-pedas", "ms": "Tak pedas", "de": "Nicht scharf", "emoji": "🌶️",
-      "beispiel_ms": "Boleh buat tak pedas?", "beispiel_de": "Kann man es nicht scharf machen?" },
+      "beispiel_ms": "Boleh buat tak pedas?", "beispiel_de": "Geht das ohne Schärfe?" },
     { "id": "bungkus", "ms": "Bungkus", "de": "Zum Mitnehmen", "emoji": "🥡",
       "beispiel_ms": "Makan sini atau bungkus?", "beispiel_de": "Hier essen oder mitnehmen?" },
     { "id": "kira", "ms": "Kira", "de": "Die Rechnung, bitte", "emoji": "🧾",
@@ -49,7 +49,7 @@
         { "ms": "Teh tarik satu, kurang manis.", "de": "Einen Teh Tarik, weniger süß.", "correct": true },
         { "ms": "Saya tinggal di sini.", "de": "Ich wohne hier.", "correct": false }
       ] },
-      { "speaker": "app", "ms": "Makan apa?", "de": "Was isst du?" },
+      { "speaker": "app", "ms": "Makan apa?", "de": "Und zu essen?" },
       { "speaker": "user", "ms": "Roti canai dua.", "de": "Zwei Roti Canai.", "choices": [
         { "ms": "Saya dahaga.", "de": "Ich habe Durst.", "correct": false },
         { "ms": "Roti canai dua.", "de": "Zwei Roti Canai.", "correct": true }

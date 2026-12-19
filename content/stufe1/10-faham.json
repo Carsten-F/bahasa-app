@@ -35,7 +35,7 @@
     { "id": "belajar", "ms": "Belajar", "de": "Lernen", "emoji": "🎓",
       "beispiel_ms": "Saya belajar setiap hari.", "beispiel_de": "Ich lerne jeden Tag." },
     { "id": "lagi", "ms": "Sekali lagi", "de": "Noch einmal", "emoji": "🔂",
-      "beispiel_ms": "Sekali lagi, tolong.", "beispiel_de": "Noch einmal, bitte." }
+      "beispiel_ms": "Tolong ulang sekali lagi.", "beispiel_de": "Noch einmal, bitte." }
   ],
   "roleplay": {
     "title": "Wenn man nicht versteht",

@@ -7,7 +7,7 @@
     { "id": "nama-saya", "ms": "Nama saya …", "de": "Ich heiße …", "emoji": "🙋",
       "beispiel_ms": "Nama saya Carsten.", "beispiel_de": "Ich heiße Carsten." },
     { "id": "siapa-nama", "ms": "Siapa nama awak?", "de": "Wie heißt du?", "emoji": "❓", "alt": ["Siapa nama anda?"],
-      "beispiel_ms": "Maaf, siapa nama awak?", "beispiel_de": "Entschuldigung, wie heißt du?", "hinweis": "„Awak“ = du (freundlich), „anda“ = Sie (förmlich, eher schriftlich)." },
+      "beispiel_ms": "Maaf, siapa nama awak?", "beispiel_de": "Entschuldigung, wie heißt du?", "hinweis": "„Awak“ = du (freundlich), „anda“ = Sie (förmlich, eher schriftlich). Bei Älteren und Geschäftspartnern lieber Titel + Name: „Boleh saya tahu nama encik?“" },
     { "id": "saya", "ms": "Saya", "de": "Ich", "emoji": "👤",
       "beispiel_ms": "Saya dari Jerman.", "beispiel_de": "Ich bin aus Deutschland." },
     { "id": "awak", "ms": "Awak", "de": "Du", "emoji": "👉",
@@ -29,9 +29,9 @@
     { "id": "sikit-sikit", "ms": "Sikit-sikit", "de": "Ein bisschen", "emoji": "🤏",
       "beispiel_ms": "Boleh cakap Melayu? – Sikit-sikit.", "beispiel_de": "Sprichst du Malaiisch? – Ein bisschen." },
     { "id": "encik", "ms": "Encik", "de": "Herr (Anrede)", "emoji": "👨",
-      "beispiel_ms": "Selamat pagi, Encik Ahmad.", "beispiel_de": "Guten Morgen, Herr Ahmad.", "hinweis": "Vor dem Vornamen: Encik Ahmad." },
+      "beispiel_ms": "Selamat pagi, Encik Ahmad.", "beispiel_de": "Guten Morgen, Herr Ahmad.", "hinweis": "Vor dem Namen: Encik Ahmad; bei chinesischen Namen vor dem Familiennamen: Encik Lim. Statt „awak“ redet man Partner oft direkt mit „Encik“ an." },
     { "id": "puan", "ms": "Puan", "de": "Frau (Anrede)", "emoji": "👩",
-      "beispiel_ms": "Terima kasih, Puan Siti.", "beispiel_de": "Danke, Frau Siti." },
+      "beispiel_ms": "Terima kasih, Puan Siti.", "beispiel_de": "Danke, Frau Siti.", "hinweis": "Für junge oder unverheiratete Frauen: „Cik“." },
     { "id": "kawan", "ms": "Kawan", "de": "Freund/Freundin", "emoji": "🫂",
       "beispiel_ms": "Ini kawan saya, Daniel.", "beispiel_de": "Das ist mein Freund Daniel." },
     { "id": "rakan-sekerja", "ms": "Rakan sekerja", "de": "Kollege/Kollegin", "emoji": "👥",
@@ -47,17 +47,17 @@
         { "ms": "Selamat petang. Nama saya Carsten.", "de": "Guten Nachmittag. Ich heiße Carsten.", "correct": true },
         { "ms": "Selamat malam. Jumpa lagi.", "de": "Gute Nacht. Bis bald.", "correct": false }
       ] },
-      { "speaker": "app", "ms": "Selamat berkenalan. Awak dari mana?", "de": "Freut mich. Woher kommst du?" },
+      { "speaker": "app", "ms": "Selamat berkenalan. Encik Carsten dari mana?", "de": "Freut mich. Woher kommen Sie, Herr Carsten?" },
       { "speaker": "user", "ms": "Saya berasal dari Jerman.", "de": "Ich komme aus Deutschland.", "choices": [
         { "ms": "Saya tinggal di sini.", "de": "Ich wohne hier.", "correct": false },
         { "ms": "Saya berasal dari Jerman.", "de": "Ich komme aus Deutschland.", "correct": true }
       ] },
-      { "speaker": "app", "ms": "Oh, Jerman! Awak boleh cakap Melayu?", "de": "Oh, Deutschland! Sprichst du Malaiisch?" },
+      { "speaker": "app", "ms": "Oh, Jerman! Encik boleh cakap Melayu?", "de": "Oh, Deutschland! Sprechen Sie Malaiisch?" },
       { "speaker": "user", "ms": "Sikit-sikit. Saya baru belajar.", "de": "Ein bisschen. Ich lerne gerade erst.", "choices": [
         { "ms": "Sikit-sikit. Saya baru belajar.", "de": "Ein bisschen. Ich lerne gerade erst.", "correct": true },
         { "ms": "Sama-sama.", "de": "Gern geschehen.", "correct": false }
       ] },
-      { "speaker": "app", "ms": "Bagus! Bahasa Melayu awak sudah bagus.", "de": "Toll! Dein Malaiisch ist schon gut." }
+      { "speaker": "app", "ms": "Wah, bahasa Melayu Encik Carsten sudah bagus!", "de": "Wow, Ihr Malaiisch ist schon gut, Herr Carsten!" }
     ]
   }
 }

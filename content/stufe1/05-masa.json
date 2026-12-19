@@ -27,7 +27,7 @@
     { "id": "khamis", "ms": "Khamis", "de": "Donnerstag", "emoji": "4️⃣",
       "beispiel_ms": "Hari Khamis saya ke Kuala Lumpur.", "beispiel_de": "Am Donnerstag fahre ich nach Kuala Lumpur." },
     { "id": "jumaat", "ms": "Jumaat", "de": "Freitag", "emoji": "5️⃣",
-      "beispiel_ms": "Hari Jumaat ramai orang pergi ke masjid.", "beispiel_de": "Freitags gehen viele in die Moschee.", "hinweis": "Freitagmittag ist Gebetszeit – Termine dann vermeiden." },
+      "beispiel_ms": "Hari Jumaat ramai orang pergi ke masjid.", "beispiel_de": "Freitags gehen viele in die Moschee.", "hinweis": "Freitagmittag ist Gebetszeit – Termine dann vermeiden. In Kelantan, Terengganu, Kedah und Johor ist Freitag/Samstag Wochenende." },
     { "id": "sabtu", "ms": "Sabtu", "de": "Samstag", "emoji": "6️⃣",
       "beispiel_ms": "Hari Sabtu saya cuti.", "beispiel_de": "Samstag habe ich frei." },
     { "id": "ahad", "ms": "Ahad", "de": "Sonntag", "emoji": "7️⃣",

@@ -38,13 +38,13 @@
       "beispiel_ms": "Bagus! Terima kasih.", "beispiel_de": "Toll! Danke." },
     { "id": "sangat", "ms": "Sangat", "de": "Sehr", "emoji": "➕",
       "beispiel_ms": "Sangat cantik!", "beispiel_de": "Sehr schön!", "hinweis": "Umgangssprachlich oft danach: „cantik sangat“." },
-    { "id": "lah", "ms": "Okey lah", "de": "Na gut / okay (weich)", "emoji": "🙂",
-      "beispiel_ms": "Okey lah, jumpa esok.", "beispiel_de": "Na gut, bis morgen.", "hinweis": "„lah“ macht Sätze weicher und freundlicher – typisch malaysisch." }
+    { "id": "lah", "ms": "Okeylah", "de": "Na gut / okay (weich)", "emoji": "🙂", "alt": ["Okey lah", "Okay lah"],
+      "beispiel_ms": "Okeylah, jumpa esok.", "beispiel_de": "Na gut, bis morgen.", "hinweis": "„lah“ macht Sätze weicher und freundlicher – typisch malaysisch." }
   ],
   "roleplay": {
     "title": "Plaudern am Montag",
     "lines": [
-      { "speaker": "app", "ms": "Hujung minggu buat apa?", "de": "Was hast du am Wochenende gemacht?" },
+      { "speaker": "app", "ms": "Hujung minggu lepas buat apa?", "de": "Was hast du am Wochenende gemacht?" },
       { "speaker": "user", "ms": "Saya pergi pantai. Seronok sangat!", "de": "Ich war am Strand. Hat viel Spaß gemacht!", "choices": [
         { "ms": "Saya pergi pantai. Seronok sangat!", "de": "Ich war am Strand. Hat viel Spaß gemacht!", "correct": true },
         { "ms": "Mesyuarat pukul dua.", "de": "Meeting um zwei.", "correct": false }

@@ -7,7 +7,7 @@
     { "id": "n-kosong", "ms": "Kosong", "de": "Null", "emoji": "0️⃣", "alt": ["Sifar"],
       "beispiel_ms": "Nombor telefon saya kosong satu dua …", "beispiel_de": "Meine Telefonnummer ist null eins zwei …" },
     { "id": "n-satu", "ms": "Satu", "de": "Eins", "emoji": "1️⃣",
-      "beispiel_ms": "Satu kopi, tolong.", "beispiel_de": "Einen Kaffee, bitte." },
+      "beispiel_ms": "Kopi satu, ya.", "beispiel_de": "Einen Kaffee, bitte." },
     { "id": "n-dua", "ms": "Dua", "de": "Zwei", "emoji": "2️⃣",
       "beispiel_ms": "Dua orang.", "beispiel_de": "Zwei Personen." },
     { "id": "n-tiga", "ms": "Tiga", "de": "Drei", "emoji": "3️⃣",
